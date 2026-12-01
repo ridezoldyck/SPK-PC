@@ -1,0 +1,244 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container py-5">
+    <h2 class="fw-bold text-center mb-1">🏆 Hasil Rekomendasi PC</h2>
+    <p class="text-center text-muted mb-3">PC diurutkan dari yang paling direkomendasikan</p>
+
+    {% if budget_max and budget_max > 0 %}
+    <div class="text-center mb-3">
+        <span class="badge bg-success fs-6 px-4 py-2">
+            <i class="fas fa-filter me-1"></i>
+            Budget: Rp {{ "{:,.0f}".format(budget_max) }} —
+            Menampilkan {{ hasil|length }} PC
+        </span>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="alert alert-warning text-center shadow-sm">
+        <i class="fas fa-exclamation-triangle me-2"></i>{{ error }}
+        <br><a href="/rekomendasi" class="btn btn-warning btn-sm mt-2">
+            <i class="fas fa-redo me-1"></i>Coba Lagi
+        </a>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="alert alert-warning text-center">{{ error }}</div>
+    {% endif %}
+
+    {% for laptop, skor in hasil %}
+    <div class="card shadow-sm mb-4 p-4 {% if loop.index == 1 %}border-warning border-3{% endif %}">
+        <div class="row align-items-center">
+
+            <!-- Ranking Badge -->
+            <div class="col-auto text-center">
+                {% if loop.index == 1 %}
+                    <div style="font-size:2.5rem">🥇</div>
+                    <small class="text-warning fw-bold">Terbaik!</small>
+                {% elif loop.index == 2 %}
+                    <div style="font-size:2.5rem">🥈</div>
+                {% elif loop.index == 3 %}
+                    <div style="font-size:2.5rem">🥉</div>
+                {% else %}
+                    <div class="bg-secondary text-white rounded-circle d-flex align-items-center 
+                                justify-content-center fw-bold mx-auto"
+                         style="width:50px;height:50px;font-size:1.2rem">
+                        {{ loop.index }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- ====== KOLOM GAMBAR (PAKAI FOLDER) ====== -->
+            <div class="col-md-2 col-3 text-center">
+                {% if laptop[11] %}
+                    <img src="{{ url_for('static', filename='images/' + laptop[11]) }}" 
+                         alt="{{ laptop[1] }} {{ laptop[2] }}" 
+                         class="img-fluid rounded shadow-sm"
+                         style="max-height:120px; width:100%; object-fit:contain;"
+                         loading="lazy"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/300x200?text=Gambar+Error';">
+                    <div class="mt-1">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" 
+                                data-bs-toggle="modal" 
+                                data-bs-target="#gambarModal{{ loop.index }}">
+                            <i class="fas fa-expand me-1"></i>Lihat
+                        </button>
+                    </div>
+                {% else %}
+                    <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                         style="height:120px; width:100%;">
+                        <i class="fas fa-desktop fa-3x text-muted"></i>
+                    </div>
+                    <small class="text-muted d-block mt-1">Tidak ada gambar</small>
+                {% endif %}
+            </div>
+
+            <!-- Info Laptop -->
+            <div class="col">
+                <h5 class="fw-bold mb-1">{{ laptop[1] }} {{ laptop[2] }}</h5>
+                <div class="text-muted small mb-2">
+                    <span class="me-3"><i class="fas fa-microchip me-1"></i>{{ laptop[4] }}</span>
+                    <span class="me-3"><i class="fas fa-memory me-1"></i>{{ laptop[6] }}</span>
+                    <span class="me-3"><i class="fas fa-hdd me-1"></i>{{ laptop[7] }}</span>
+                    <span class="me-3"><i class="fas fa-desktop me-1"></i>{{ laptop[8] }}</span>
+                </div>
+                <!-- Progress Bar Skor -->
+                <div class="progress" style="height:10px; border-radius:5px;">
+                    <div class="progress-bar bg-primary" 
+                         style="width: {{ (skor * 100)|round(1) }}%"
+                         role="progressbar">
+                    </div>
+                </div>
+                <small class="text-muted">
+                    Skor TOPSIS: <strong class="text-primary">{{ "%.4f"|format(skor) }}</strong>
+                    ({{ (skor * 100)|round(1) }}%)
+                </small>
+            </div>
+
+            <!-- Harga & Detail -->
+            <div class="col-auto text-end">
+                <div class="text-success fw-bold fs-5">
+                    Rp {{ "{:,.0f}".format(laptop[3]) }}
+                </div>
+                <button class="btn btn-sm btn-outline-primary mt-1"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#detail-{{ loop.index }}">
+                    <i class="fas fa-info-circle me-1"></i>Detail
+                </button>
+            </div>
+        </div>
+
+        <!-- Detail Spesifikasi -->
+        <div class="collapse mt-3" id="detail-{{ loop.index }}">
+            <hr>
+            <div class="row g-3">
+                <div class="col-6 col-md-3">
+                    <small class="text-muted d-block">Processor</small>
+                    <strong>{{ laptop[4] }}</strong>
+                </div>
+                <div class="col-6 col-md-3">
+                    <small class="text-muted d-block">GPU</small>
+                    <strong>{{ laptop[5] }}</strong>
+                </div>
+                <div class="col-6 col-md-3">
+                    <small class="text-muted d-block">RAM</small>
+                    <strong>{{ laptop[6] }}</strong>
+                </div>
+                <div class="col-6 col-md-3">
+                    <small class="text-muted d-block">Storage</small>
+                    <strong>{{ laptop[7] }}</strong>
+                </div>
+                <div class="col-6 col-md-3">
+                    <small class="text-muted d-block">Chipset</small>
+                    <strong>{{ laptop[8] }}</strong>
+                </div>
+                <div class="col-6 col-md-3">
+                    <small class="text-muted d-block">PSU</small>
+                    <strong>{{ laptop[9] }}</strong>
+                </div>
+                <div class="col-6 col-md-3">
+                    <small class="text-muted d-block">Ukuran Casing</small>
+                    <strong>
+    {% if laptop[10] == 1 %}Mini ITX
+    {% elif laptop[10] == 2 %}Micro ATX
+    {% elif laptop[10] == 3 %}Mid Tower
+    {% elif laptop[10] == 4 %}Full Tower
+    {% else %}{{ laptop[10] }}
+    {% endif %}
+</strong>
+                    
+                </div>
+                <div class="col-6 col-md-3">
+                    <small class="text-muted d-block">Skor TOPSIS</small>
+                    <strong class="text-primary">{{ "%.4f"|format(skor) }}</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== MODAL GAMBAR (PAKAI FOLDER) ====== -->
+    <div class="modal fade" id="gambarModal{{ loop.index }}" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">{{ laptop[1] }} {{ laptop[2] }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    {% if laptop[11] %}
+                        <img src="{{ url_for('static', filename='images/' + laptop[11]) }}" 
+                             alt="{{ laptop[1] }} {{ laptop[2] }}" 
+                             class="img-fluid"
+                             style="max-height:500px;"
+                             onerror="this.onerror=null; this.src='https://via.placeholder.com/500x400?text=Gambar+Error';">
+                    {% else %}
+                        <div class="bg-light d-flex align-items-center justify-content-center"
+                             style="height:300px;">
+                            <i class="fas fa-desktop fa-5x text-muted"></i>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- Tombol Aksi -->
+    <div class="text-center mt-4 d-flex justify-content-center gap-3">
+    <a href="/rekomendasi" class="btn btn-outline-primary">
+        <i class="fas fa-redo me-1"></i>Cari Ulang
+    </a>
+    <a href="/" class="btn btn-primary">
+        <i class="fas fa-home me-1"></i>Beranda
+    </a>
+    <!-- Tombol Download PDF -->
+    <form method="POST" action="/download-pdf" style="display:inline;">
+        {% for k in kriteria %}
+        <input type="hidden" name="bobot_{{ k[0] }}" value="{{ bobot[loop.index0] }}">
+        {% endfor %}
+        <input type="hidden" name="kategori" value="{{ kategori_nama | default('Custom') }}">
+<input type="hidden" name="budget_max" value="{{ budget_max | default(0) }}">
+        <button type="submit" class="btn btn-success">
+            <i class="fas fa-file-pdf me-1"></i>Download PDF
+        </button>
+    </form>
+</div>
+</div>
+
+<style>
+/* Styling untuk gambar */
+img {
+    transition: transform 0.3s ease;
+}
+
+img:hover {
+    transform: scale(1.05);
+}
+
+.modal img {
+    max-height: 70vh;
+    object-fit: contain;
+}
+
+.bg-light {
+    background-color: #f8f9fa !important;
+}
+
+/* Responsive untuk mobile */
+@media (max-width: 576px) {
+    .col-md-2.col-3 {
+        width: 25%;
+        padding: 0 5px;
+    }
+    
+    .col-md-2.col-3 img {
+        max-height: 80px !important;
+    }
+}
+</style>
+
+{% endblock %}

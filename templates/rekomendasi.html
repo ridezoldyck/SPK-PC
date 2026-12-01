@@ -1,0 +1,172 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container py-5">
+    <h2 class="fw-bold mb-1 text-center">🔍 Cari PC Build Up Terbaik</h2>
+    <p class="text-center text-muted mb-4">Pilih kebutuhan & sesuaikan bobot kriteria</p>
+
+    <!-- Pilihan Preset -->
+    <div class="row g-2 justify-content-center mb-4">
+        <div class="col-auto">
+            <a href="/rekomendasi?kebutuhan=0"
+               data-nama="Custom"
+               class="btn {% if preset_id == 0 %}btn-primary{% else %}btn-outline-primary{% endif %}">
+               ✏️ Custom
+            </a>
+        </div>
+        {% for p in presets %}
+        <div class="col-auto">
+            <a href="/rekomendasi?kebutuhan={{ p[0] }}"
+               data-nama="{{ p[1] }}"
+               class="btn {% if preset_id == p[0] %}btn-primary{% else %}btn-outline-primary{% endif %}">
+               {{ p[2] }} {{ p[1] }}
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <form method="POST" action="/hitung">
+        <input type="hidden" name="kategori_nama" id="kategori_nama" value="Custom">
+
+        <!-- FILTER BUDGET (hanya muncul di Custom) -->
+        <div class="card shadow-sm p-4 mb-3" id="card-budget"
+             style="{% if preset_id != 0 %}display:none;{% endif %}">
+            <h5 class="fw-bold mb-3">
+                💰 Filter Budget
+                <small class="text-muted fw-normal fs-6">(opsional — kosongkan jika tidak dibatasi)</small>
+            </h5>
+            <div class="row align-items-center g-2">
+                <div class="col-auto">
+                    <span class="fw-semibold fs-5">Rp</span>
+                </div>
+                <div class="col-md-4">
+                    <input type="text"
+                           class="form-control form-control-lg"
+                           id="input_budget"
+                           name="budget_max"
+                           placeholder="Contoh: 5000000"
+                           value="{{ budget_max if budget_max else '' }}"
+                           autocomplete="off">
+                </div>
+                <div class="col-auto">
+                    <span class="badge bg-success fs-6 px-3 py-2" id="budget_label" style="display:none;">
+                        Rp 0
+                    </span>
+                </div>
+            </div>
+            <small class="text-muted mt-2 d-block">
+                💡 Sistem akan menampilkan PC dengan harga di bawah atau sama dengan budget yang kamu masukkan
+            </small>
+        </div>
+
+        <!-- BOBOT KRITERIA -->
+        <div class="card shadow-sm p-4">
+            <h5 class="fw-bold mb-4">
+                ⚖️ Atur Bobot Kriteria
+                <small class="text-muted fw-normal fs-6">(1 = rendah, 5 = tinggi)</small>
+            </h5>
+            <h6 class="fw-bold mb-4">
+                
+                <small class="text-muted fw-normal fs-6">Keterangan : Semakin Tinggi Nilainya Maka Semakin Penting</small>
+            </h6>
+            <div class="row g-3">
+                {% for k in kriteria %}
+                {% set bobot_val = bobot_preset[k[0]] if k[0] in bobot_preset else k[4] %}
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">
+                        {{ k[2] }}
+                        <span class="badge {% if k[3] == 'benefit' %}bg-success{% else %}bg-danger{% endif %} ms-1">
+                            {{ k[3] }}
+                        </span>
+                    </label>
+                    <div class="d-flex align-items-center gap-2">
+                        <input type="hidden"
+                               name="bobot_{{ k[0] }}"
+                               id="hidden_{{ k[0] }}"
+                               value="{{ bobot_val }}">
+                        <input type="range"
+                               class="form-range flex-grow-1"
+                               min="1" max="5"
+                               value="{{ bobot_val }}"
+                               oninput="
+                                   document.getElementById('hidden_{{ k[0] }}').value = this.value;
+                                   document.getElementById('badge_{{ k[0] }}').textContent = this.value;
+                               ">
+                        <span class="badge bg-primary fs-6"
+                              id="badge_{{ k[0] }}"
+                              style="min-width:35px">
+                            {{ bobot_val }}
+                        </span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="mt-4 text-center">
+                <button type="submit" class="btn btn-primary btn-lg px-5 shadow">
+                    <i class="fas fa-calculator me-2"></i>Hitung Rekomendasi
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// ── Format angka budget ──────────────────────────
+function formatBudget(val) {
+    if (!val) return '';
+    return parseInt(val).toLocaleString('id-ID');
+}
+
+// ── Update label budget saat mengetik ───────────
+document.getElementById('input_budget').addEventListener('input', function() {
+    let raw = this.value.replace(/\D/g, '');
+    this.value = raw;
+    const label = document.getElementById('budget_label');
+    if (raw && parseInt(raw) > 0) {
+        label.style.display = 'inline';
+        label.textContent   = 'Rp ' + parseInt(raw).toLocaleString('id-ID');
+    } else {
+        label.style.display = 'none';
+    }
+});
+
+// ── Set nama kategori & tampilkan/sembunyikan budget ──
+const urlParams    = new URLSearchParams(window.location.search);
+const kebutuhanId  = urlParams.get('kebutuhan') || '0';
+const activeLink   = document.querySelector(`a[href*="kebutuhan=${kebutuhanId}"]`);
+if (activeLink) {
+    document.getElementById('kategori_nama').value = activeLink.getAttribute('data-nama') || 'Custom';
+}
+
+document.querySelectorAll('a[data-nama]').forEach(function(el) {
+    el.addEventListener('click', function() {
+        const nama       = this.getAttribute('data-nama');
+        const cardBudget = document.getElementById('card-budget');
+        const labelBudget= document.getElementById('budget_label');
+        const inputBudget= document.getElementById('input_budget');
+
+        document.getElementById('kategori_nama').value = nama;
+
+        if (nama === 'Custom') {
+            cardBudget.style.display = 'block';
+        } else {
+            cardBudget.style.display = 'none';
+            inputBudget.value        = '';
+            labelBudget.style.display= 'none';
+        }
+    });
+});
+
+// ── Tampilkan label budget jika ada value awal ──
+window.addEventListener('load', function() {
+    const val = document.getElementById('input_budget').value;
+    if (val && parseInt(val) > 0) {
+        const label = document.getElementById('budget_label');
+        label.style.display = 'inline';
+        label.textContent   = 'Rp ' + parseInt(val).toLocaleString('id-ID');
+    }
+});
+</script>
+{% endblock %}

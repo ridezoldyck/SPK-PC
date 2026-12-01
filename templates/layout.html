@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPK Pemilihan PC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.3rem;
+        }
+
+        .card {
+            border-radius: 15px;
+            border: none;
+        }
+
+        .btn {
+            border-radius: 10px;
+        }
+
+        .kebutuhan-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-radius: 15px !important;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .kebutuhan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+            background-color: #e8f0fe !important;
+            color: inherit;
+        }
+
+        .kebutuhan-card.active {
+            background-color: #1a73e8 !important;
+            color: white !important;
+        }
+
+        .skor-bar {
+            height: 10px;
+            border-radius: 5px;
+            background: #e9ecef;
+        }
+
+        .skor-fill {
+            height: 10px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, #1a73e8, #0d47a1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark shadow"
+        style="background: linear-gradient(135deg, #1a73e8, #0d47a1);">
+        <div class="container">
+            <a class="navbar-brand" href="/">🖥️ SPK PC</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link text-white" href="/"><i
+                                class="fas fa-home me-1"></i>Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="/rekomendasi"><i
+                                class="fas fa-search me-1"></i>Rekomendasi</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="/daftar-laptop"><i
+                                class="fas fa-laptop me-1"></i>Daftar PC</a></li>
+                    {% if session.get('admin') %}
+                    <a class="nav-link text-white" href="/admin/dashboard">
+                        <i class="fas fa-user-shield me-1"></i>{{ session['admin'] }}
+                    </a>
+                    <a class="nav-link text-white" href="/admin/logout">
+                        <i class="fas fa-sign-out-alt me-1"></i>Logout
+                    </a>
+                    {% else %}
+                    <a class="nav-link text-white" href="/admin/login">
+                        <i class="fas fa-user-shield me-1"></i>Admin
+                    </a>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <small>© 2026 SPK Pemilihan PC — Metode TOPSIS</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

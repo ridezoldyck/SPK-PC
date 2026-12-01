@@ -1,0 +1,222 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<!-- HERO -->
+<div class="text-white text-center py-5"
+     style="background: linear-gradient(135deg, #1a73e8, #0d47a1); min-height: 55vh; display:flex; align-items:center;">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">🖥️ SPK Pemilihan PC Build Up</h1>
+        <p class="lead mb-4">Temukan paket PC Build Up terbaik sesuai kebutuhan kamu<br>
+        menggunakan metode <strong>TOPSIS</strong> secara objektif & matematis</p>
+        <a href="/rekomendasi" class="btn btn-warning btn-lg fw-bold px-5 shadow">
+            <i class="fas fa-search me-2"></i>Cari PC Sekarang
+        </a>
+    </div>
+</div>
+
+<!-- PILIH KEBUTUHAN -->
+<div class="container py-5">
+    <h2 class="text-center fw-bold mb-2">PC untuk apa?</h2>
+    <p class="text-center text-muted mb-5">
+        Pilih kategori kebutuhan kamu dan sistem akan otomatis menyesuaikan rekomendasi
+    </p>
+    <div class="row g-4 justify-content-center">
+
+        <div class="col-6 col-md-2">
+            <a href="/rekomendasi?kebutuhan=1" class="card kebutuhan-card shadow-sm text-center p-3 d-block h-100 text-decoration-none">
+                <div style="font-size:2.5rem">🖥️</div>
+                <div class="fw-bold mt-2">Perkantoran</div>
+                <small class="text-muted">Hemat & efisien</small>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-2">
+            <a href="/rekomendasi?kebutuhan=2" class="card kebutuhan-card shadow-sm text-center p-3 d-block h-100 text-decoration-none">
+                <div style="font-size:2.5rem">🎮</div>
+                <div class="fw-bold mt-2">Gaming</div>
+                <small class="text-muted">GPU & performa tinggi</small>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-2">
+            <a href="/rekomendasi?kebutuhan=3" class="card kebutuhan-card shadow-sm text-center p-3 d-block h-100 text-decoration-none">
+                <div style="font-size:2.5rem">🎬</div>
+                <div class="fw-bold mt-2">Editing Video</div>
+                <small class="text-muted">CPU kuat & RAM besar</small>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-2">
+            <a href="/rekomendasi?kebutuhan=4" class="card kebutuhan-card shadow-sm text-center p-3 d-block h-100 text-decoration-none">
+                <div style="font-size:2.5rem">🎨</div>
+                <div class="fw-bold mt-2">Desain Grafis</div>
+                <small class="text-muted">GPU & RAM premium</small>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-2">
+            <a href="/rekomendasi?kebutuhan=5" class="card kebutuhan-card shadow-sm text-center p-3 d-block h-100 text-decoration-none">
+                <div style="font-size:2.5rem">📡</div>
+                <div class="fw-bold mt-2">Streaming</div>
+                <small class="text-muted">CPU + GPU seimbang</small>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-2">
+            <a href="/rekomendasi?kebutuhan=0" class="card kebutuhan-card shadow-sm text-center p-3 d-block h-100 text-decoration-none">
+                <div style="font-size:2.5rem">✏️</div>
+                <div class="fw-bold mt-2">Custom</div>
+                <small class="text-muted">Atur sendiri + filter budget</small>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- KEUNGGULAN SISTEM -->
+<div class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-5">Mengapa Pakai Sistem Ini?</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-3">
+                <div class="card shadow-sm p-4 h-100">
+                    <div style="font-size:2.5rem">🎯</div>
+                    <h5 class="fw-bold mt-3">Rekomendasi Akurat</h5>
+                    <p class="text-muted small">Perhitungan matematis menggunakan metode TOPSIS yang terbukti ilmiah</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card shadow-sm p-4 h-100">
+                    <div style="font-size:2.5rem">💰</div>
+                    <h5 class="fw-bold mt-3">Filter Budget</h5>
+                    <p class="text-muted small">Masukkan budget kamu dan sistem hanya tampilkan PC yang sesuai harganya</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card shadow-sm p-4 h-100">
+                    <div style="font-size:2.5rem">⚙️</div>
+                    <h5 class="fw-bold mt-3">5 Kategori Kebutuhan</h5>
+                    <p class="text-muted small">Perkantoran, Gaming, Editing, Desain Grafis, dan Streaming dengan bobot otomatis</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card shadow-sm p-4 h-100">
+                    <div style="font-size:2.5rem">📄</div>
+                    <h5 class="fw-bold mt-3">Export PDF</h5>
+                    <p class="text-muted small">Download hasil rekomendasi dalam format PDF untuk disimpan atau dicetak</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- INFO KOMPONEN PC -->
+<div class="container py-5">
+    <h2 class="text-center fw-bold mb-2">Kriteria yang Dinilai</h2>
+    <p class="text-center text-muted mb-5">8 kriteria komponen PC yang digunakan dalam perhitungan TOPSIS</p>
+    <div class="row g-3 justify-content-center">
+
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm p-3 text-center h-100">
+                <div style="font-size:2rem">💲</div>
+                <div class="fw-bold mt-2">Harga Total</div>
+                <span class="badge bg-danger mt-1">Cost</span>
+                <small class="text-muted d-block mt-1">Makin murah makin baik</small>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm p-3 text-center h-100">
+                <div style="font-size:2rem">🔧</div>
+                <div class="fw-bold mt-2">Processor</div>
+                <span class="badge bg-success mt-1">Benefit</span>
+                <small class="text-muted d-block mt-1">Performa CPU</small>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm p-3 text-center h-100">
+                <div style="font-size:2rem">🎮</div>
+                <div class="fw-bold mt-2">GPU/VGA</div>
+                <span class="badge bg-success mt-1">Benefit</span>
+                <small class="text-muted d-block mt-1">Kartu grafis</small>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm p-3 text-center h-100">
+                <div style="font-size:2rem">💾</div>
+                <div class="fw-bold mt-2">RAM</div>
+                <span class="badge bg-success mt-1">Benefit</span>
+                <small class="text-muted d-block mt-1">Memori utama</small>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm p-3 text-center h-100">
+                <div style="font-size:2rem">💿</div>
+                <div class="fw-bold mt-2">Storage</div>
+                <span class="badge bg-success mt-1">Benefit</span>
+                <small class="text-muted d-block mt-1">Kapasitas penyimpanan</small>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm p-3 text-center h-100">
+                <div style="font-size:2rem">🖧</div>
+                <div class="fw-bold mt-2">Motherboard</div>
+                <span class="badge bg-success mt-1">Benefit</span>
+                <small class="text-muted d-block mt-1">Papan utama sistem</small>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm p-3 text-center h-100">
+                <div style="font-size:2rem">⚡</div>
+                <div class="fw-bold mt-2">PSU (Watt)</div>
+                <span class="badge bg-danger mt-1">Cost</span>
+                <small class="text-muted d-block mt-1">Konsumsi daya listrik</small>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm p-3 text-center h-100">
+                <div style="font-size:2rem">🗄️</div>
+                <div class="fw-bold mt-2">Ukuran Casing</div>
+                <span class="badge bg-danger mt-1">Cost</span>
+                <small class="text-muted d-block mt-1">Form factor PC</small>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- INFO METODE TOPSIS -->
+<div class="bg-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h3 class="fw-bold mb-3">Apa itu Metode TOPSIS?</h3>
+                <p class="text-muted">TOPSIS (Technique for Order Preference by Similarity to Ideal Solution) adalah metode pengambilan keputusan multi-kriteria yang mencari alternatif terbaik berdasarkan jarak terdekat dari solusi ideal positif dan jarak terjauh dari solusi ideal negatif.</p>
+                <ul class="text-muted list-unstyled">
+                    <li class="mb-2">✅ Objektif & matematis</li>
+                    <li class="mb-2">✅ Transparan & dapat diverifikasi</li>
+                    <li class="mb-2">✅ Fleksibel sesuai kebutuhan pengguna</li>
+                    <li class="mb-2">✅ Terbukti efektif dalam penelitian ilmiah</li>
+                </ul>
+                <a href="/rekomendasi" class="btn btn-primary mt-2">
+                    <i class="fas fa-arrow-right me-1"></i>Mulai Sekarang
+                </a>
+            </div>
+            <div class="col-md-6 text-center mt-4 mt-md-0">
+                <div class="bg-primary text-white rounded-4 p-4">
+                    <h1 style="font-size:4rem">🏆</h1>
+                    <h4 class="fw-bold">Rekomendasi Objektif</h4>
+                    <p class="mb-0">Berdasarkan perhitungan matematis,<br>bukan sekadar opini</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

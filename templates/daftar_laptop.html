@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container py-5">
+    <h2 class="fw-bold text-center mb-1">🖥️ Daftar PC</h2>
+    <p class="text-center text-muted mb-5">Semua PC yang tersedia di database sistem</p>
+
+    <div class="row g-4">
+        {% for laptop in laptops %}
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold text-primary">{{ laptop[1] }} {{ laptop[2] }}</h5>
+                    <hr>
+                    <table class="table table-sm table-borderless small">
+                        <tr><td class="text-muted">💰 Harga</td><td class="fw-semibold text-success">Rp {{ "{:,.0f}".format(laptop[3]) }}</td></tr>
+                        <tr><td class="text-muted">⚙️ Processor</td><td>{{ laptop[4] }}</td></tr>
+                        <tr><td class="text-muted">🎮 GPU</td><td>{{ laptop[5] }}</td></tr>
+                        <tr><td class="text-muted">🧠 RAM</td><td>{{ laptop[6] }}</td></tr>
+                        <tr><td class="text-muted">💾 Storage</td><td>{{ laptop[7] }}</td></tr>
+                        <tr><td class="text-muted">🖥️ Chipset</td><td>{{ laptop[8] }}</td></tr>
+                        <tr><td class="text-muted">🔋 PSU</td><td>{{ laptop[9] }}</td></tr>
+                        <tr><td class="text-muted">⚖️ Ukuran Casing</td><td>{{ laptop[10] }} kg</td></tr>
+                    </table>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a href="/rekomendasi" class="btn btn-primary btn-sm w-100">
+                        <i class="fas fa-search me-1"></i>Bandingkan PC Ini
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

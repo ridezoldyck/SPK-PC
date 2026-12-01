@@ -1,0 +1,68 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container py-5">
+
+    <!-- Header Admin -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-0">⚙️ Dashboard Admin</h2>
+            <small class="text-muted">Selamat datang, <strong>{{ session['admin'] }}</strong></small>
+        </div>
+       
+    </div>
+
+    <!-- Statistik -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card shadow-sm p-4 text-center border-0" style="background: linear-gradient(135deg, #1a73e8, #0d47a1);">
+                <div class="text-white">
+                    <i class="fas fa-laptop fa-2x mb-2"></i>
+                    <h1 class="fw-bold">{{ jml_laptop }}</h1>
+                    <p class="mb-0">Total PC</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm p-4 text-center border-0" style="background: linear-gradient(135deg, #34a853, #1e7e34);">
+                <div class="text-white">
+                    <i class="fas fa-sliders-h fa-2x mb-2"></i>
+                    <h1 class="fw-bold">8</h1>
+                    <p class="mb-0">Total Kriteria</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm p-4 text-center border-0" style="background: linear-gradient(135deg, #fbbc04, #e37400);">
+                <div class="text-white">
+                    <i class="fas fa-th-list fa-2x mb-2"></i>
+                    <h1 class="fw-bold">5</h1>
+                    <p class="mb-0">Preset Kebutuhan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Admin -->
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4 h-100">
+                <h5 class="fw-bold mb-3"><i class="fas fa-laptop me-2 text-primary"></i>Kelola Data PC</h5>
+                <p class="text-muted">Tambah, edit, atau hapus data PC yang tersedia di sistem.</p>
+                <a href="/admin/kelola-laptop" class="btn btn-primary mt-auto">
+                    <i class="fas fa-arrow-right me-1"></i>Buka Kelola PC
+                </a>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4 h-100">
+                <h5 class="fw-bold mb-3"><i class="fas fa-sliders-h me-2 text-success"></i>Kelola Kriteria</h5>
+                <p class="text-muted">Atur kriteria dan bobot default yang digunakan dalam perhitungan TOPSIS.</p>
+                <a href="/admin/kelola-kriteria" class="btn btn-success mt-auto">
+                    <i class="fas fa-arrow-right me-1"></i>Buka Kelola Kriteria
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
